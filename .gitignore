@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+runs/
+.env
+.DS_Store
+*.db
+*.safetensors
+*.pt
+!assets/basis.pt
