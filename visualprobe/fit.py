@@ -139,6 +139,16 @@ def all_children(model, scorer, rows):
     return routes
 
 
+def initial_quadrant_head(model):
+    """Match the original fresh process: attach LoRA, load child weights, then initialize the head."""
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(SEED)
+        # Only the A matrices consumed CPU randomness in latentr.lora.attach.
+        for a in model.initial[::2]:
+            torch.nn.init.kaiming_uniform_(torch.empty_like(a, device='cpu'), a=math.sqrt(5))
+        return head(3, model.device)
+
+
 def fit_selector(model, data, labels, work, stage):
     """Single-device training. Select by held-out Z4 accuracy, earlier epoch on ties."""
     path = work/f'{stage}.pt'
@@ -151,7 +161,7 @@ def fit_selector(model, data, labels, work, stage):
         scorer = head(1,model.device)
     elif stage == 'initial':
         model.use(load(work/'child.pt')['adapter'],train=True)
-        scorer = head(3,model.device)
+        scorer = initial_quadrant_head(model)
     else:
         scorer = activate(model,work,'initial',train=True)
     targets = {}
