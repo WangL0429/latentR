@@ -1,0 +1,21 @@
+{
+  "experiment": "VisualProbe, one alternating SFT round, Qwen2.5-VL-7B-Instruct",
+  "completed_utc": "2026-12-15T20:36:25Z",
+  "source_summary_sha256": "648e1909c67ba33ea43a8c0af6e1c8340ecc7e04c71b30ffc853538649b13ace",
+  "split_sha256": "481b17db8602633492c262762d9c48d56eaefd93b92e1f64bb563a7b8668ae95",
+  "seed": 0, "max_pixels": 4194304, "write_weight": 0.5, "bootstrap_replicates": 5000,
+  "train": 4434, "val": 559, "test": 577, "tile_views": 75378, "child_training_questions": 1743,
+  "initial_mixed_questions": 671, "fresh_mixed_questions": 775, "fresh_pairs": 2441,
+  "selector": {"epoch": 2, "frozen_val_correct": 215, "updated_val_correct": 215, "oracle_val_correct": 256},
+  "adapter_sha256": {
+    "whole": "7e70f3b4a5a53d8428c654808b72d9d58ccc1368918277b446c0ec3a83796a3e",
+    "fixed": "487da8f1953226884e2da90df03c06d955e1fb4e90bec521bb0ae54f03beabf2",
+    "alternating": "4babb6762acf505d44d31bc1af9aab1dc6236d1e8bf49247bf434043c055207d"
+  },
+  "datasets": {
+    "vp_test": {"n": 577, "image_groups": 426, "correct": {"whole": 220, "fixed": 218, "alternating": 222}, "changed_routes": 295, "rescued": 18, "spoiled": 16, "delta_pp": 0.3466204506065858, "ci95": [-1.7331774744848836, 2.4263431542461005], "vs_fixed_pp": 0.6932409012131716, "vs_fixed_ci95": [-1.0890283934822924, 2.5089605734767026]},
+    "vstar": {"n": 191, "image_groups": 191, "correct": {"whole": 154, "fixed": 155, "alternating": 159}, "changed_routes": 82, "rescued": 8, "spoiled": 3, "delta_pp": 2.6178010471204187, "ci95": [-0.5235602094240838, 6.282722513089006], "vs_fixed_pp": 2.094240837696335, "vs_fixed_ci95": [-0.01308900523559763, 4.712041884816754]},
+    "hrbench_4k": {"n": 800, "image_groups": 177, "correct": {"whole": 570, "fixed": 576, "alternating": 576}, "changed_routes": 391, "rescued": 12, "spoiled": 6, "delta_pp": 0.75, "ci95": [-0.38669861469072164, 1.9704433497536946], "vs_fixed_pp": 0.0, "vs_fixed_ci95": [-1.4705882352941178, 1.5855601386896194]},
+    "hrbench_8k": {"n": 800, "image_groups": 151, "correct": {"whole": 522, "fixed": 518, "alternating": 513}, "changed_routes": 384, "rescued": 10, "spoiled": 19, "delta_pp": -1.125, "ci95": [-2.7631744247553556, 0.38466494845360755], "vs_fixed_pp": -0.625, "vs_fixed_ci95": [-2.322483797178803, 1.0101010101010102]}
+  }
+}
